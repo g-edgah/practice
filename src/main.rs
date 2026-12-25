@@ -4,21 +4,74 @@
 // use std::io;
 // use std::io::{self, Read};
 // use std::fmt::Display;
-use std::thread;
+// use std::thread;
 
 
 fn main() {
 
+    // iterators
+    let v1 =vec![1, 2, 3];
+
+    let mut v1_iter = v1.iter();
+
+    println!("{}", v1_iter.next().unwrap()); // some(&1)
+    println!("{}", v1_iter.next().unwrap()); // some(&2)
+    println!("{}", v1_iter.next().unwrap()); // some(&3)
+    println!("{}", v1_iter.next().unwrap()); // None
+
+
     //closures
 
+    //  #[derive(Debug)]
+    // struct Rectangle {
+    //     width: u32,
+    //     height: u32,
+    // }
+
+    // let mut list =  [
+    //     Rectangle { width: 2, height: 5 },
+    //     Rectangle { width: 6, height: 4 },
+    //     Rectangle { width: 9, height: 1 },
+    //     Rectangle { width: 5, height: 7 },
+    // ];
+
+    // let mut sort_operations = vec![];
+    // let value = String::from("closure called");
 
 
-    let list = vec![1, 2, 3];
-    println!("before closure: {list:?}");
+    // list.sort_by_key(|r| { 
+    //     sort_operations.push(value); //fails cause sort_by_key impliments FnMut which is called for each element of list. once the value has been moved here(remember closures automatically determine whether to borrow mutate or take ownership) the first time it cant be moved again for the rest of the elements ccausing an error on the second call. of course taking a reference intead with &value would work
+    //     r.width
+    // });
 
-    thread::spawn(move || println!("from thread(taking ownership) {list:?}"))
-        .join()// for control to ensure main thread waits for this child thread to finish executing
-        .unwrap();
+    // println!("sorted by width: {sort_operations:#?}");
+
+    
+    // #[derive(Debug)]
+    // struct Rectangle {
+    //     width: u32,
+    //     height: u32,
+    // }
+
+    // let mut list =  [
+    //     Rectangle { width: 2, height: 5 },
+    //     Rectangle { width: 6, height: 4 },
+    //     Rectangle { width: 9, height: 1 },
+    //     Rectangle { width: 5, height: 7 },
+    // ];
+
+    // list.sort_by_key(|r| r.width);
+    // println!("sorted by width: {list:#?}")
+
+
+
+    // let list = vec![1, 2, 3];
+    // println!("before thread: {list:?}");
+
+    // thread::spawn(move || println!("from thread(taking ownership) {list:?}"))
+    //     .join()// for control to ensure main thread waits for this child thread to finish executing
+    //     .unwrap();
+
     
     
     
@@ -468,4 +521,25 @@ fn main() {
 
 // fn five(x: i32) -> i32 {
 //     x + 5
+// }
+
+
+
+// //iterators
+
+// #[cfg(test)]
+// mod tests {
+
+//     #[test]
+//     fn iterator_test() {
+//         let v1 =vec![1, 2, 3];
+
+//         let mut v1_iter = v1.iter();
+
+//         assert_eq!(v1_iter.next(), Some(&1));
+//         assert_eq!(v1_iter.next(), Some(&2));
+//         assert_eq!(v1_iter.next(), Some(&3));
+//         assert_eq!(v1_iter.next(), None);
+//     }
+
 // }
