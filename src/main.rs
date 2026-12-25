@@ -3,36 +3,90 @@
 // use std::fs;
 // use std::io;
 // use std::io::{self, Read};
-use std::fmt::Display;
+// use std::fmt::Display;
+use std::thread;
+
 
 fn main() {
-    //generic types in struct definitions
 
-    //different types
-    #[derive(Debug)]
-    struct Point2<T, U> {
-        x: T,
-        y: U,
-    }
+    //closures
 
-    impl<T: Display, U: Display> Point2<T, U> {
-        fn concatenate(&self) -> String {
-            format!("{} {}", self.x, self.y)
-        }
-    }
 
-    let number2 = Point2 {
-        x: 78,
-        y: "boom".to_string(),
-    };
 
-    println!("number: {number2:#?}");
-    println!("x: {0}", number2.x);
-    println!("x: {}", number2.y);
+    let list = vec![1, 2, 3];
+    println!("before closure: {list:?}");
 
-    let combined = number2.concatenate();
+    thread::spawn(move || println!("from thread(taking ownership) {list:?}"))
+        .join()// for control to ensure main thread waits for this child thread to finish executing
+        .unwrap();
+    
+    
+    
+    // let mut list = vec![1, 2, 3];
+    // println!("before closure: {list:?}");
 
-    println!("combined: {}", combined)
+    // let mut borrows_mutably = || list.push(7);
+
+    // //println!("after declairing closure: {list:?}");
+    // borrows_mutably();
+    // println!("after calling closure: {list:?}");
+
+    // let list = vec![1, 2, 3];
+    // println!("before closure: {list:?}");
+
+    // let borrows_imutably = || println!("closure borrow: {list:?}");
+
+    // println!("after declairing closure: {list:?}");
+    // borrows_imutably();
+    // println!("after calling closure: {list:?}");
+
+
+
+
+    // let add_1 = |x: i32| -> i32 { x+1};
+    // let add_2 = |x| {x+1};
+    // let add_3 = |x| x+1;
+
+    // let v = add_1(-1);
+    // let x = add_1(0);
+    // let y = add_2(1);
+    // let z = add_3(2);
+
+
+    // println!("add_1(-1): {}", v);
+    // println!("add_1(0): {}", x);
+    // println!("add_2: {}", y);
+    // println!("add_3: {}", z);
+
+
+
+    // //generic types in struct definitions
+
+    // //different types
+    // #[derive(Debug)]
+    // struct Point2<T, U> {
+    //     x: T,
+    //     y: U,
+    // }
+
+    // impl<T: Display, U: Display> Point2<T, U> {
+    //     fn concatenate(&self) -> String {
+    //         format!("{} {}", self.x, self.y)
+    //     }
+    // }
+
+    // let number2 = Point2 {
+    //     x: 78,
+    //     y: "boom".to_string(),
+    // };
+
+    // println!("number: {number2:#?}");
+    // println!("x: {0}", number2.x);
+    // println!("x: {}", number2.y);
+
+    // let combined = number2.concatenate();
+
+    // println!("combined: {}", combined)
 
     // // same type
     // #[derive(Debug)]
